@@ -46,8 +46,8 @@ async function getStats() {
     stats.totalPRs = user.pullRequests.totalCount;
     stats.totalIssues = user.issues.totalCount;
     stats.contributedTo = user.repositoriesContributedTo.totalCount;
-    stats.totalStars = user.repositories.nodes.reduce((prev, curr) => {
-        return prev + curr.stargazers.totalCount;
+    stats.totalStars = user.repositories.nodes.reduce((totalStars, repository) => {
+        return totalStars + (repository?.stargazers?.totalCount ?? 0);
     }, 0);
 
     stats.totalCommits = user.contributionsCollection.totalCommitContributions;
